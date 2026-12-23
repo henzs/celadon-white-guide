@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vercel
+
+# 공개하지 않을 설명서
+*.md

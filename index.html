@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 구글 등 검색엔진에 나오지 않게 막는 설정 -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>CELADON · WHITE Guest Guide</title>
+  <meta name="theme-color" content="#F7F5EF">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="청온백온">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 내용 파일에 오류가 있을 때 빨간 안내가 여기 나타납니다 -->
+  <div id="error-box" hidden></div>
+
+  <div id="app">
+    <!-- ===== 첫 화면 ===== -->
+    <section id="start" class="screen" hidden></section>
+
+    <!-- ===== 앱 화면 ===== -->
+    <div id="main" hidden>
+      <header class="topbar">
+        <button class="brand" id="brand-btn" type="button">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">CELADON · WHITE</span>
+        </button>
+        <div class="topbar-right">
+          <select id="lang-select" class="lang-select" aria-label="Language"></select>
+        </div>
+      </header>
+
+      <main id="view" class="view"></main>
+
+      <nav class="tabbar" id="tabbar"></nav>
+    </div>
+  </div>
+
+  <!-- 택시 카드 (전체 화면) -->
+  <div id="taxi" class="taxi" hidden></div>
+  <!-- 작은 알림 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- 내용 파일 오류를 잡아내는 장치 (고칠 필요 없음) -->
+  <script>
+    window.__contentErrors = [];
+    window.addEventListener('error', function (e) {
+      window.__contentErrors.push({ file: (e.filename || '').split('/').pop(), line: e.lineno, msg: e.message });
+    });
+  </script>
+  <!-- ★ 내용 파일들 (여기 있는 파일만 고치면 됩니다) -->
+  <script src="content/settings.js"></script>
+  <script src="content/photos.js"></script>
+  <script src="content/places.js"></script>
+  <script src="content/ko.js"></script>
+  <script src="content/zh-TW.js"></script>
+  <script src="content/zh-CN.js"></script>
+  <script src="content/en.js"></script>
+  <script src="content/ja.js"></script>
+  <script src="content/th.js"></script>
+  <!-- 앱 동작 (고칠 필요 없음) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
