@@ -4,7 +4,8 @@
    · photos 폴더에 "이름.jpg" 로 사진을 넣으면 회색 칸이 자동으로 사진으로 바뀝니다.
      (jpg, jpeg, png, webp 모두 됩니다)
    · label = 사진이 없을 때 회색 칸에 보이는 설명
-   · shape = 가로 / 세로 / 정사각  (칸 모양)
+   · 화면에는 모두 같은 크기의 정사각형으로 나오고, 누르면 원본 전체가 크게 보입니다.
+   · focus = 정사각형에 보일 위치 "가로% 세로%" (없으면 가운데)
    · 새 사진 자리를 만들고 싶으면 아래에 한 줄 추가하고,
      언어 파일에서 photo: "새이름" 으로 연결하면 됩니다.
    · credit = 무료 사진의 출처 표시 (라이선스 조건이라 지우면 안 됩니다)
@@ -22,19 +23,21 @@ window.PHOTOS = {
   "room-5f-03":            { label: "5층 백온 발코니·테이블",        shape: "가로" },
 
   // ----- 홈: 오시는 길 -----
-  "arrival-01-exit":       { label: "종로5가역 5번 출구",            shape: "가로" },
-  "arrival-02-entrance":   { label: "건물 입구 (간판이 보이게)",      shape: "세로" },
-  "arrival-03-elevator":   { label: "엘리베이터와 층 버튼",           shape: "세로" },
-  "arrival-04-doorlock":   { label: "현관 도어락 (번호는 가리기)",    shape: "세로" },
+  "arrival-01-exit":       { label: "종로5가역 5번 출구",            shape: "세로", focus: "50% 66%" },
+  "arrival-02-entrance":   { label: "건물 입구",                      shape: "세로", focus: "50% 52%" },
+  "arrival-02-street":     { label: "입구 옆 거리 모습",              shape: "가로", focus: "78% 50%" },
+  "arrival-03-stairs":     { label: "2층 끝 오른쪽 계단",             shape: "세로", focus: "50% 42%" },
+  "arrival-04-door":       { label: "현관문",                         shape: "세로", focus: "50% 82%" },
+  "arrival-04-keypad":     { label: "도어락 터치 (번호는 가리기)",    shape: "세로", focus: "50% 62%" },
 
   // ----- 가이드 -----
   "guide-checkin-luggage": { label: "짐 보관 위치",                  shape: "가로" },
-  "guide-boiler-4f":       { label: "4층 보일러 조절기",              shape: "세로" },
-  "guide-boiler-5f":       { label: "5층 보일러 조절기",              shape: "세로" },
-  "guide-aircon-4f":       { label: "4층 에어컨 리모컨",              shape: "세로" },
-  "guide-aircon-5f":       { label: "5층 에어컨 리모컨",              shape: "세로" },
-  "guide-washer-4f":       { label: "4층 세탁기 버튼",                shape: "가로" },
-  "guide-washer-5f":       { label: "5층 세탁기 버튼",                shape: "가로" },
+  "guide-controller":      { label: "거실 벽 히터·에어컨 조절기",      shape: "세로", focus: "50% 58%" },
+  "guide-controller-mode": { label: "조절기 덮개 안 모드 버튼",         shape: "세로", focus: "50% 34%" },
+  "guide-washer-detergent": { label: "세제 넣는 칸",                 shape: "가로", focus: "35% 50%" },
+  "guide-washer-panel":   { label: "세탁기 다이얼 (1 세탁, 2 건조)", shape: "가로", focus: "50% 50%" },
+  "guide-wifi-4f-place":   { label: "4층 와이파이 QR 위치",           shape: "가로" },
+  "guide-wifi-5f-place":   { label: "5층 와이파이 QR 위치",           shape: "가로", focus: "85% 50%" },
   "guide-trash-room":      { label: "객실 안 분리수거함",             shape: "가로" },
   "guide-trash-outside":   { label: "쓰레기 내놓는 곳",               shape: "가로" },
 
@@ -100,8 +103,4 @@ window.PHOTOS = {
   "place-ikseon-cafe":     { label: "익선동 한옥카페",                shape: "정사각",
       credit: { by: "S h y numis", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
                 source: "https://commons.wikimedia.org/wiki/File:Ikseon-dong_%EC%9D%B5%EC%84%A0%EB%8F%99_October_1_2020_7.jpg" } },
-
-  // ----- 연락하기 -----
-  "contact-line-qr":       { label: "LINE QR코드",                    shape: "정사각" },
-  "contact-wechat-qr":     { label: "WeChat QR코드",                  shape: "정사각" }
 };

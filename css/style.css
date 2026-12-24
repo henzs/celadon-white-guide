@@ -485,3 +485,19 @@ body,#app{background:var(--porcelain);box-shadow:none}
 .view{max-width:690px}
 }
 @media(max-width:370px){.brand-mark{display:none}.choice svg:last-child{width:17px}.choice{gap:10px}}
+
+/* 홈 맨 위: 로고 그림 배경 */
+.logo-band{background:#eef3ee url(../icons/logo.png) center 26px/auto 210px no-repeat;border:1px solid var(--line);border-radius:4px;padding:252px 18px 24px;text-align:center}
+.logo-band h2{font-size:clamp(22px,3vw,34px);line-height:1.35;font-weight:400;color:var(--ink);word-break:keep-all}
+.logo-band+.section-title{margin-top:24px}
+/* 모든 사진: 같은 크기의 정사각형 (크기는 --photo 숫자만 바꾸면 됨). 누르면 크게 */
+:root{--photo:126px}
+.view .photo:not(.qr-wrap .photo){width:var(--photo);max-width:none;aspect-ratio:1/1;margin:0;cursor:zoom-in}
+.step-photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.acc-body>.photo{margin-top:10px!important}
+.places .place{display:grid;grid-template-columns:var(--photo) 1fr;align-content:start}
+.zoom{position:fixed;inset:0;z-index:100;background:#0b1512f2;display:grid;place-items:center;padding:16px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:calc(100dvh - 32px);object-fit:contain;border-radius:4px}
+.zoom button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#173f38;font-size:18px}
+[data-floor="5"] .page-head{background-image:linear-gradient(90deg,#0d2926ed,#16342e80),url(../photos/room-5f-01.jpg)}
+details.acc>summary .ico.wide{width:auto;padding:0 10px;border-radius:99px;white-space:nowrap;font-size:16px}

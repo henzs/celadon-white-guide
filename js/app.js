@@ -80,9 +80,12 @@
     return out;
   }
   function isTodo(s) { return !s || /\[입력 필요/.test(String(s)); }
+  // 4층용(4f.html)·5층용(5f.html) 페이지에서는 자기 층 항목만 보여 줌. index.html 은 두 층 모두
+  var FLOOR = (document.documentElement.dataset || {}).floor || '';
+  function mine(item) { return !FLOOR || !item || item.floor === undefined || String(item.floor) === FLOOR; }
   // floor: 4 / floor: 5 가 붙은 항목에는 "4F 청온" 같은 꼬리표를 붙여 줌
   function floorTag(item) {
-    if (!item || typeof item !== 'object' || item.floor === undefined) return '';
+    if (FLOOR || !item || typeof item !== 'object' || item.floor === undefined) return '';
     return '<span class="floor-tag">' + fmt(T('floors.' + item.floor) || item.floor + 'F') + '</span>';
   }
 
@@ -112,7 +115,10 @@
     });
     function show(el, url) {
       var meta = PHOTOS[el.getAttribute('data-photo')] || {};
-      el.innerHTML = '<img src="' + url + '" alt="" loading="lazy">' +
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'Enlarge photo');
+      el.innerHTML = '<img src="' + url + '" alt="" loading="lazy"' + (meta.focus ? ' style="object-position:' + esc(meta.focus) + '"' : '') + '>' +
         (meta.sample ? '<span class="sample-tag">' + esc(T('ui.samplePhoto')) + '</span>' : '');
     }
   }
@@ -166,7 +172,7 @@
   // =========================================================
   function renderStart() {
 
-    const slides=['4f-01','5f-02','4f-02','5f-01','4f-03'];
+    const slides=['4f-01','5f-02','4f-02','5f-01','4f-03'].filter(id=>!FLOOR||id[0]===FLOOR);
     const arrow='<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 10h29m-8-8 8 8-8 8"/></svg>';
     function option(key,path){
       return '<button class="choice" data-mode="'+key+'"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+path+'"/></svg><span><strong>'+fmt(T('start.'+key+'.title'))+'</strong><small>'+fmt(T('start.'+key+'.desc'))+'</small></span>'+arrow+'</button>';
@@ -217,28 +223,22 @@
     });
   }
 
+  function photoRow(p) {
+    return p ? '<div class="step-photos">' + [].concat(p).map(function (n) { return photo(n); }).join('') + '</div>' : '';
+  }
   function stepsHTML(steps) {
-    return '<ol class="steps">' + (steps || []).map(function (s) {
+    return '<ol class="steps">' + (steps || []).filter(mine).map(function (s) {
       return '<li class="step"><h3>' + fmt(s.title) + floorTag(s) + '</h3>' +
         (s.text ? '<p>' + fmt(s.text) + '</p>' : '') +
         (s.note ? '<div class="note">' + fmt(s.note) + '</div>' : '') +
         (s.secret ? '<div class="secret">🔒 <span>' + fmt(T('ui.secretNote')) + '</span></div>' : '') +
-        photo(s.photo) + '</li>';
+        photoRow(s.photo) + '</li>';
     }).join('') + '</ol>';
   }
 
   // ----- 1. 홈 -----
   function viewHome() {
-    var h = '<div class="moon-band"><h2>' + fmt(T('home.bandTitle')) + '</h2><p>' + fmt(T('home.bandText')) + '</p></div>';
-    var rooms = '<h2 class="section-title">' + fmt(T('rooms.title')) + '</h2>' +
-      '<p class="section-intro">' + fmt(T('rooms.intro')) + '</p>' +
-      (T('rooms.list') || []).map(function (r) {
-        return '<div class="card room">' + photo(r.photos, 'room-photo') +
-          '<h3>' + fmt(r.name) + '</h3>' +
-          (r.facts ? '<div class="facts">' + r.facts.map(function (f) { return '<span>' + fmt(f) + '</span>'; }).join('') + '</div>' : '') +
-          (r.desc ? '<p>' + fmt(r.desc) + '</p>' : '') +
-          (r.highlight ? '<div class="note">' + fmt(r.highlight) + '</div>' : '') + '</div>';
-      }).join('');
+    var h = '<div class="logo-band"><h2>' + fmt(T('home.bandTitle')) + '</h2></div>';
     var arrival = '<h2 class="section-title">' + fmt(T('home.arrivalTitle')) + '</h2>' +
       '<p class="section-intro">' + fmt(T('home.arrivalIntro')) + '</p>' +
       '<div class="card">' + stepsHTML(T('home.steps')) + '</div>';
@@ -248,8 +248,8 @@
       ? '<h2 class="section-title">' + fmt(T('home.quickTitle')) + '</h2>' +
         '<div class="card"><ul class="bullets">' + (T('home.quick') || []).map(function (q) { return '<li>' + fmt(q) + '</li>'; }).join('') + '</ul></div>'
       : '';
-    // 숙박 중이면 날씨·자주 찾는 안내를 먼저, 체크인 전이면 객실 소개·오시는 길을 먼저
-    rooms=rooms.replace('<div class="card room">','<div class="rooms"><div class="card room">')+'</div>'; return h + (state.mode === 'during' ? weather + during + rooms + arrival : rooms + arrival + weather) + footer();
+    // 로고 → 날씨 → (숙박 중이면 자주 찾는 안내) → 오시는 길
+    return h + weather + during + arrival + footer();
   }
 
   // ----- 2. 가이드 -----
@@ -259,22 +259,22 @@
       sections.map(function (sec, i) {
         var body = '';
         if (sec.info) {
-          body += '<table class="info-table">' + sec.info.map(function (r) {
+          body += '<table class="info-table">' + sec.info.filter(mine).map(function (r) {
             var row = Array.isArray(r) ? { label: r[0], value: r[1] } : r;
             return '<tr><th>' + fmt(row.label) + '</th><td>' + fmt(row.value) + floorTag(row) + '</td></tr>';
           }).join('') + '</table>';
         }
         if (sec.steps) body += stepsHTML(sec.steps);
         if (sec.list) {
-          body += '<ul class="bullets">' + sec.list.map(function (li) {
-            return '<li>' + fmt(typeof li === 'string' ? li : li.text) + floorTag(li) + '</li>';
+          body += '<ul class="bullets">' + sec.list.filter(mine).map(function (li) {
+            return '<li>' + fmt(typeof li === 'string' ? li : li.text) + floorTag(li) + photoRow(li.photo) + '</li>';
           }).join('') + '</ul>';
         }
         if (sec.photo) body += photo(sec.photo);
         if (sec.secret) body += '<div class="secret">🔒 <span>' + fmt(T('ui.secretNote')) + '</span></div>';
         if (sec.note) body += '<div class="note">' + fmt(sec.note) + '</div>';
         return '<details class="acc"' + (i === 0 && state.mode !== 'during' ? ' open' : '') + '>' +
-          '<summary><span class="ico">' + esc(sec.icon || '•') + '</span>' + fmt(sec.title) + '</summary>' +
+          '<summary><span class="ico' + (/\//.test(sec.icon || '') ? ' wide' : '') + '">' + esc(sec.icon || '•') + '</span>' + fmt(sec.title) + '</summary>' +
           '<div class="acc-body">' + body + '</div></details>';
       }).join('') + footer();
   }
@@ -323,26 +323,12 @@
 
   // ----- 4. 연락하기 -----
   function viewContact() {
-    var c = S.contact || {};
-    var btns = '';
-    var lineUrl = c.lineUrl || (!isTodo(c.lineId) && c.lineId ? 'https://line.me/ti/p/~' + encodeURIComponent(c.lineId) : '');
-    btns += bigBtn('line', 'L', T('contact.line'), c.lineId, lineUrl);
-    btns += bigBtn('wechat', '微', T('contact.wechat'), c.wechatId, null, !isTodo(c.wechatId) ? c.wechatId : null);
-    if (c.whatsapp) btns += bigBtn('whatsapp', 'W', T('contact.whatsapp'), c.whatsapp, 'https://wa.me/' + String(c.whatsapp).replace(/\D/g, ''));
-    var tel = String(c.phone || '').replace(/[^\d+]/g, '');
-    btns += bigBtn('phone', '☎', T('contact.phone'), c.phone, !isTodo(c.phone) && tel ? 'tel:' + tel : '');
-
     var addr = S.address || {};
     var e = (T('contact.emergency') || []).map(function (x) {
       return '<a href="tel:' + esc(x.number) + '"><b>' + esc(x.number) + '</b><span>' + fmt(x.label) + '</span></a>';
     }).join('');
 
     return '<div class="page-head"><h1>' + fmt(T('contact.title')) + '</h1><p>' + fmt(T('contact.intro')) + '</p></div>' +
-      btns +
-      '<p style="font-size:13.5px;color:var(--ink-soft);margin:2px 4px 0">' + fmt(T('contact.hours')) + '</p>' +
-      '<h2 class="section-title">' + fmt(T('contact.qrTitle')) + '</h2>' +
-      '<div class="qr-wrap"><figure>' + photo('contact-line-qr') + '<figcaption>LINE</figcaption></figure>' +
-      '<figure>' + photo('contact-wechat-qr') + '<figcaption>WeChat</figcaption></figure></div>' +
       '<h2 class="section-title">' + fmt(T('contact.taxiTitle')) + '</h2>' +
       '<div class="taxi-card"><small>' + fmt(T('contact.taxiDesc')) + '</small>' +
         '<div class="ko">' + fmt(addr.ko) + '</div><small>' + fmt(addr.en) + '</small>' +
@@ -353,18 +339,28 @@
       '<h2 class="section-title">' + fmt(T('contact.emergencyTitle')) + '</h2>' +
       '<div class="emerg">' + e + '</div>' + footer();
   }
-  function bigBtn(kind, icon, title, sub, href, copyText) {
-    var disabled = isTodo(sub) || (!href && !copyText);
-    var inner = '<span class="ico ' + kind + '">' + icon + '</span><span><strong>' + fmt(title) + '</strong><small>' +
-      fmt(sub || '') + (copyText ? ' · ' + esc(T('ui.tapToCopy')) : '') + '</small></span>';
-    if (copyText) return '<button type="button" class="big-btn' + (disabled ? ' disabled' : '') + '" data-copy="' + esc(copyText) + '">' + inner + '</button>';
-    return '<a class="big-btn' + (disabled ? ' disabled' : '') + '" href="' + esc(href || '#') + '"' +
-      (href && href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
-  }
-
   function footer() {
     return '<p class="footer-note"><span class="stars">✦ ✧ ✦</span><br>' + esc(S.hostelName || '') + ' · ' + esc(S.hostelNameEn || '') + '</p>';
   }
+
+  // ----- 사진 크게 보기 (사진을 누르면 전체 화면) -----
+  function zoom(box) {
+    var img = box && box.querySelector('img');
+    if (!img) return;
+    var el = document.createElement('div');
+    el.className = 'zoom';
+    el.innerHTML = '<img src="' + img.src + '" alt=""><button type="button" aria-label="' + esc(T('ui.close')) + '">✕</button>';
+    function close() { el.remove(); document.removeEventListener('keydown', key); box.focus({ preventScroll: true }); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    el.onclick = close;
+    document.addEventListener('keydown', key);
+    document.body.appendChild(el);
+    el.querySelector('button').focus();
+  }
+  view.onclick = function (e) { zoom(e.target.closest('.photo')); };
+  view.onkeydown = function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('photo')) { e.preventDefault(); zoom(e.target); }
+  };
 
   // ----- 택시 카드 -----
   function openTaxi() {

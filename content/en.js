@@ -37,7 +37,7 @@ window.LANG["en"] = {
   start: {
     tagline: "A whole floor to yourselves, next to Gwangjang Market",
     chooseMode: "Where are you now?",
-    before: { title: "Before check-in", desc: "Rooms · Directions · How to check in" },
+    before: { title: "Before check-in", desc: "Directions · How to check in" },
     during: { title: "During my stay", desc: "Appliances · House rules · Contact" }
   },
 
@@ -63,29 +63,28 @@ window.LANG["en"] = {
 
   home: {
     bandTitle: "Welcome to CELADON · WHITE",
-    bandText: "Right outside Exit 5 of Jongno 5-ga Station, next to Gwangjang Market. One group, one whole floor.",
     arrivalTitle: "Getting here",
     arrivalIntro: "Just a 1-minute walk from Exit 5 of Jongno 5-ga Station.",
     steps: [
       {
         title: "Come out of Exit 5, Jongno 5-ga Station",
-        text: "Take Subway Line 1 to Jongno 5-ga Station and leave through **Exit 5**.\n[입력 필요: 출구에서 보이는 표지물 (예: 오른쪽에 ○○ 가게)]",
+        text: "Take Subway Line 1 to Jongno 5-ga Station and leave through **Exit 5**.",
         photo: "arrival-01-exit"
       },
       {
         title: "Find the building entrance",
-        text: "Our building is right in front of the exit. Address: 224 Jong-ro\n[입력 필요: 건물 입구 위치·간판 설명]",
-        photo: "arrival-02-entrance"
+        text: "Our building is right in front of the exit. Address: 224 Jong-ro",
+        photo: ["arrival-02-entrance", "arrival-02-street"]
       },
       {
-        title: "Take the elevator to your floor",
-        text: "Celadon: press **4** · White: press **5**\n[입력 필요: 엘리베이터 위치 (예: 입구 들어와 왼쪽)]",
-        photo: "arrival-03-elevator"
+        title: "Walk up to your floor",
+        text: "Celadon is on the **4th floor**, White is on the **5th floor**.\nAt the end of the 2nd floor, take the stairs up on your right.",
+        photo: "arrival-03-stairs"
       },
       {
         title: "Open the door lock",
-        text: "Touch the keypad with your palm to light up the numbers. Enter the passcode, then press * or # to finish.\n[입력 필요: 도어락 사용 순서 확인]",
-        photo: "arrival-04-doorlock",
+        text: "Touch the keypad with your palm to light up the numbers. Enter the 4-digit passcode, then press the * button and the door will open.",
+        photo: ["arrival-04-door", "arrival-04-keypad"],
         secret: true
       }
     ],
@@ -109,48 +108,32 @@ window.LANG["en"] = {
         info: [
           ["Check-in", "From {checkinTime}"],
           ["Check-out", "By {checkoutTime}"],
-          ["Luggage storage", "{luggageUntil}"],
-          ["Late check-out", "{lateCheckoutFee} · Please ask in advance"]
+          ["Luggage storage", "Available until {luggageUntil}"]
         ],
         list: [
           "Self check-in. Head straight up to your floor when you arrive.",
           "Before you leave: turn off the A/C and heating → close the windows → sort your trash → make sure the door is locked",
-          "Please leave used towels at [입력 필요: 수건 두는 곳].",
-          "If you received a key or card, please leave it at [입력 필요: 반납 위치]."
+          "Please leave used towels in the towel basket."
         ],
         secret: true
       },
       {
-        icon: "🔥",
-        title: "Heating & hot water (boiler)",
+        icon: "🔥/❄️",
+        title: "Heater, Air conditioner",
         steps: [
-          { floor: 4, title: "Where the controller is", text: "[입력 필요: 4층 보일러 조절기 위치]", photo: "guide-boiler-4f" },
-          { floor: 5, title: "Where the controller is", text: "[입력 필요: 5층 보일러 조절기 위치]", photo: "guide-boiler-5f" },
-          { title: "Turn on the heating", text: "Press the power button and set the temperature with ▲▼. The floor takes 20–30 minutes to warm up.\n[입력 필요: 실제 버튼 이름 확인]" },
-          { title: "When you go out", text: "Press the 'Away' button to keep the pipes from freezing and save energy." }
-        ],
-        note: "No hot water? First check that the boiler is switched on."
-      },
-      {
-        icon: "❄️",
-        title: "Air conditioner",
-        steps: [
-          { floor: 4, title: "Where the remote is", text: "[입력 필요: 4층 에어컨 리모컨 위치]", photo: "guide-aircon-4f" },
-          { floor: 5, title: "Where the remote is", text: "[입력 필요: 5층 에어컨 리모컨 위치]", photo: "guide-aircon-5f" },
-          { title: "On · Off", text: "Press the power button on the remote. Use 'Mode' to switch between cooling and heating.\n[입력 필요: 실제 버튼 이름 확인]" },
-          { title: "Recommended temperature", text: "Summer 24–26℃ · Winter 20–22℃" }
-        ],
-        note: "The A/C won't work well with the windows open. Please turn it off when you go out."
+          { title: "Turn on the controller on the living room wall.", photo: "guide-controller" },
+          { title: "Power on and set the temperature", text: "Press the power button, then set the temperature you want with the + and − buttons." },
+          { title: "How to switch between heating and cooling", text: "To switch from heating to cooling, open the front cover of the controller and press the '모드' (Mode) button to the right of the power button. Choose '난방' (heating) or '냉방' (cooling).", photo: "guide-controller-mode" }
+        ]
       },
       {
         icon: "🧺",
         title: "Washing machine",
         steps: [
-          { floor: 4, title: "Where it is", text: "[입력 필요: 4층 세탁기 위치]", photo: "guide-washer-4f" },
-          { floor: 5, title: "Where it is", text: "[입력 필요: 5층 세탁기 위치]", photo: "guide-washer-5f" },
-          { title: "Add detergent", text: "Detergent is at [입력 필요: 세제 위치]. Please use no more than one cup per load." },
-          { title: "Start washing", text: "Power → 'Standard' course → Start. Takes about 1 hour.\n[입력 필요: 실제 버튼 이름 확인]" },
-          { title: "Drying", text: "[입력 필요: 건조기 유무 / 빨래 건조대 위치]" }
+          { title: "Add detergent", text: "The detergent is **inside the shoe cabinet** on 4F, and **in the cabinet to the right of the washer** on 5F. Pour it into the compartment marked with a red V.", photo: "guide-washer-detergent" },
+          { title: "How to wash", text: "Hold the power button at the far right of the washer's front panel for 2 seconds to turn it on. Turn the dial to **'스피드워시' (Speed Wash)**, marked 1 in the photo, then hold the play button (▷||) on the black display to the right for 2 seconds to start washing.", photo: "guide-washer-panel" },
+          { title: "How to dry", text: "If you'd like to use the dryer instead of the drying rack, wait until the wash is finished, turn the dial to **'표준건조' (Standard Dry)**, marked 2 in the photo above, then hold the play button (▷||) on the black display to the right for 2 seconds to start drying." },
+          { title: "When the cycle is finished, please leave the washer door open." }
         ]
       },
       {
@@ -159,9 +142,7 @@ window.LANG["en"] = {
         list: [
           "**General waste**: the general trash bin in your room (designated bag)",
           "**Food waste**: drain it and put it in the food waste bin (bones, shells and tea bags go in general waste)",
-          "**Plastic · Cans · Glass**: empty, rinse and put in the recycling bin",
-          "**Paper · Boxes**: flatten and keep them separate",
-          "At check-out, please leave the trash at [입력 필요: 쓰레기를 두는 장소]"
+          "**(Plastic), (Cans, Glass)**: empty, rinse with water and put in the recycling bins. The recycling bins are in the hallway."
         ],
         photo: "guide-trash-room",
         note: "Korea has strict recycling rules. Thank you for helping 🙏"
@@ -172,11 +153,9 @@ window.LANG["en"] = {
         list: [
           "**No smoking** anywhere inside, on the balcony or in the stairwell (including e-cigarettes).",
           "Please keep quiet during **{quietHours}** for our neighbors.",
-          "No visitors beyond the booked guests (maximum: Celadon 8 · White 6).",
-          "No parties, shoots or events.",
-          "Pets: [입력 필요: 반려동물 가능 여부]",
-          "If something breaks, just let us know right away — we'll sort it out together.",
-          "When you go out, close the windows and make sure the door is locked."
+          "If anyone else will be staying beyond your booked number of guests, please let us know. (Maximum: Celadon 8, White 6)",
+          "If anything gets damaged, please let us know right away.",
+          "Please sort general waste, plastic and food waste into their separate bins."
         ]
       },
       {
@@ -184,7 +163,8 @@ window.LANG["en"] = {
         title: "Wi-Fi",
         list: [
           "We send the Wi-Fi name and password in your booking message.",
-          "Can't connect? Turn the router off, wait 1 minute and turn it back on. [입력 필요: 공유기 위치]"
+          { floor: 4, text: "The Wi-Fi QR code is above the light switches next to the sink.", photo: "guide-wifi-4f-place" },
+          { floor: 5, text: "The Wi-Fi QR code is on the wall next to the door of the large bedroom.", photo: "guide-wifi-5f-place" }
         ],
         secret: true
       }
@@ -200,13 +180,7 @@ window.LANG["en"] = {
 
   contact: {
     title: "Contact us",
-    intro: "Questions or anything not right? Message us anytime.",
-    line: "Message on LINE",
-    wechat: "Message on WeChat",
-    whatsapp: "Message on WhatsApp",
-    phone: "Call us",
-    hours: "Reply hours: [입력 필요: 예) 09:00 – 22:00]  ·  For emergencies, call anytime.",
-    qrTitle: "Add us by QR code",
+    intro: "Questions or problems? Just send us a message in the **Airbnb chat**.",
     taxiTitle: "Taxi card",
     taxiDesc: "Show this screen to your taxi driver",
     taxiOpen: "Show it big to the driver",

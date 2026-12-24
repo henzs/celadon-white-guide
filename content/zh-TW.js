@@ -37,7 +37,7 @@ window.LANG["zh-TW"] = {
   start: {
     tagline: "廣藏市場旁，整層獨享的首爾之家",
     chooseMode: "您現在的狀況是？",
-    before: { title: "入住前", desc: "房型介紹 · 交通路線 · 入住方式" },
+    before: { title: "入住前", desc: "交通路線 · 入住方式" },
     during: { title: "入住中", desc: "家電使用 · 住宿守則 · 聯絡方式" }
   },
 
@@ -63,29 +63,28 @@ window.LANG["zh-TW"] = {
 
   home: {
     bandTitle: "歡迎來到 CELADON · WHITE",
-    bandText: "鍾路5街站5號出口正前方、廣藏市場旁。一組客人獨享一整層。",
     arrivalTitle: "交通路線",
     arrivalIntro: "從鍾路5街站5號出口步行只要1分鐘。",
     steps: [
       {
         title: "從鍾路5街站5號出口出站",
-        text: "搭乘地鐵1號線至鍾路5街站，從 **5號出口** 出站。\n[입력 필요: 출구에서 보이는 표지물 (예: 오른쪽에 ○○ 가게)]",
+        text: "搭乘地鐵1號線至鍾路5街站，從 **5號出口** 出站。",
         photo: "arrival-01-exit"
       },
       {
         title: "找到建築物入口",
-        text: "出口正前方的建築就是我們的住宿。地址：鍾路 224\n[입력 필요: 건물 입구 위치·간판 설명]",
-        photo: "arrival-02-entrance"
+        text: "出口正前方的建築就是我們的住宿。地址：鍾路 224",
+        photo: ["arrival-02-entrance", "arrival-02-street"]
       },
       {
-        title: "搭電梯到您預訂的樓層",
-        text: "Celadon 請按 **4樓** · White 請按 **5樓**\n[입력 필요: 엘리베이터 위치 (예: 입구 들어와 왼쪽)]",
-        photo: "arrival-03-elevator"
+        title: "走樓梯到您預訂的樓層",
+        text: "Celadon 在 **4樓**，White 在 **5樓**，請走樓梯上樓。\n走到2樓盡頭後，請從右側樓梯上樓。",
+        photo: "arrival-03-stairs"
       },
       {
         title: "打開門鎖",
-        text: "用手掌輕觸門鎖面板，數字就會亮起。輸入密碼後，按 * 或 # 完成。\n[입력 필요: 도어락 사용 순서 확인]",
-        photo: "arrival-04-doorlock",
+        text: "用手掌輕觸門鎖面板，數字就會亮起。輸入4位數密碼後，按 * 鍵，門就會打開。",
+        photo: ["arrival-04-door", "arrival-04-keypad"],
         secret: true
       }
     ],
@@ -109,48 +108,32 @@ window.LANG["zh-TW"] = {
         info: [
           ["入住", "{checkinTime} 之後"],
           ["退房", "{checkoutTime} 之前"],
-          ["行李寄放", "{luggageUntil}"],
-          ["延遲退房", "{lateCheckoutFee} · 請事先詢問"]
+          ["行李寄放", "可寄放至 {luggageUntil}"]
         ],
         list: [
           "本館為自助入住，抵達後可直接上樓進房。",
           "退房時：關閉冷氣與暖氣 → 關窗 → 垃圾分類 → 確認門已上鎖",
-          "使用過的毛巾請集中放在 [입력 필요: 수건 두는 곳]。",
-          "若有領取鑰匙或卡片，請放回 [입력 필요: 반납 위치]。"
+          "使用過的毛巾請集中放入毛巾籃。"
         ],
         secret: true
       },
       {
-        icon: "🔥",
-        title: "暖氣 · 熱水（鍋爐）",
+        icon: "🔥/❄️",
+        title: "暖氣、冷氣",
         steps: [
-          { floor: 4, title: "控制器位置", text: "[입력 필요: 4층 보일러 조절기 위치]", photo: "guide-boiler-4f" },
-          { floor: 5, title: "控制器位置", text: "[입력 필요: 5층 보일러 조절기 위치]", photo: "guide-boiler-5f" },
-          { title: "開啟暖氣", text: "按下電源鍵，用 ▲▼ 調整溫度。地板變暖約需 20～30 分鐘。\n[입력 필요: 실제 버튼 이름 확인]" },
-          { title: "外出時", text: "按下「外出」鍵，可防止水管結凍並節省能源。" }
-        ],
-        note: "沒有熱水時，請先確認鍋爐電源是否開啟。"
-      },
-      {
-        icon: "❄️",
-        title: "冷氣",
-        steps: [
-          { floor: 4, title: "遙控器位置", text: "[입력 필요: 4층 에어컨 리모컨 위치]", photo: "guide-aircon-4f" },
-          { floor: 5, title: "遙控器位置", text: "[입력 필요: 5층 에어컨 리모컨 위치]", photo: "guide-aircon-5f" },
-          { title: "開 · 關", text: "按下遙控器電源鍵。可用「模式」切換冷氣／暖氣。\n[입력 필요: 실제 버튼 이름 확인]" },
-          { title: "建議溫度", text: "夏季 24～26℃ · 冬季 20～22℃" }
-        ],
-        note: "開著窗戶時冷氣效果會變差。外出時請關閉。"
+          { title: "打開客廳牆上的控制器。", photo: "guide-controller" },
+          { title: "開機並調整溫度", text: "按下電源鍵，再用 +、− 鍵調整到想要的溫度。" },
+          { title: "暖氣與冷氣的切換方法", text: "若想從暖氣切換為冷氣，請打開控制器的前蓋，按下電源鍵右側的「모드」（模式）鍵，切換為「난방」（暖氣）或「냉방」（冷氣）。", photo: "guide-controller-mode" }
+        ]
       },
       {
         icon: "🧺",
         title: "洗衣機",
         steps: [
-          { floor: 4, title: "洗衣機位置", text: "[입력 필요: 4층 세탁기 위치]", photo: "guide-washer-4f" },
-          { floor: 5, title: "洗衣機位置", text: "[입력 필요: 5층 세탁기 위치]", photo: "guide-washer-5f" },
-          { title: "放入洗衣精", text: "洗衣精放在 [입력 필요: 세제 위치]。每次請勿超過一杯。" },
-          { title: "開始洗衣", text: "電源 →「標準」行程 → 開始。約需 1 小時。\n[입력 필요: 실제 버튼 이름 확인]" },
-          { title: "烘乾", text: "[입력 필요: 건조기 유무 / 빨래 건조대 위치]" }
+          { title: "放入洗衣精", text: "洗衣精在 4 樓的**鞋櫃內**、5 樓的**洗衣機右側收納櫃**。請倒入標有紅色 V 的格子。", photo: "guide-washer-detergent" },
+          { title: "洗衣方法", text: "長按洗衣機正面最右側的電源鍵 2 秒開機，將旋鈕轉到照片中標示 1 的 **「스피드워시」（快速洗衣）**，再長按右側黑色螢幕上的播放鍵（▷||）2 秒，即開始洗衣。", photo: "guide-washer-panel" },
+          { title: "烘乾方法", text: "若想使用烘乾功能而不用曬衣架，請在洗衣完成後，將旋鈕轉到上方照片中標示 2 的 **「표준건조」（標準烘乾）**，再長按右側黑色螢幕上的播放鍵（▷||）2 秒，即開始烘乾。" },
+          { title: "運轉結束後，請讓洗衣機的門保持打開。" }
         ]
       },
       {
@@ -159,9 +142,7 @@ window.LANG["zh-TW"] = {
         list: [
           "**一般垃圾**：放入房內一般垃圾桶（專用垃圾袋）",
           "**廚餘**：瀝乾水分後放入廚餘桶（骨頭、貝殼、茶包屬於一般垃圾）",
-          "**塑膠 · 鐵鋁罐 · 玻璃瓶**：倒空、沖洗後放入回收箱",
-          "**紙類 · 紙箱**：壓平後另外放置",
-          "退房時請將垃圾放在 [입력 필요: 쓰레기를 두는 장소]"
+          "**（塑膠）、（鐵鋁罐、玻璃）**：倒空並用水沖洗後，請放入回收箱。回收箱在走廊。"
         ],
         photo: "guide-trash-room",
         note: "韓國的垃圾分類規定很嚴格，感謝您的配合 🙏"
@@ -172,11 +153,9 @@ window.LANG["zh-TW"] = {
         list: [
           "室內、陽台及樓梯間 **全面禁菸**（包含電子菸）。",
           "**{quietHours}** 請保持安靜，以免打擾鄰居。",
-          "訂房人數以外的訪客不得進入（最多人數：Celadon 8 人 · White 6 人）。",
-          "禁止舉辦派對、拍攝或活動。",
-          "寵物：[입력 필요: 반려동물 가능 여부]",
-          "如有物品損壞，請立即告訴我們，我們會一起處理。",
-          "外出時請關好窗戶，並確認門已上鎖。"
+          "如住宿人數會超過訂房人數，請告知我們。（最多人數：Celadon 8 人、White 6 人）",
+          "如有物品損壞，請立即告知我們。",
+          "一般垃圾、塑膠與廚餘，請分別丟入對應的垃圾桶。"
         ]
       },
       {
@@ -184,7 +163,8 @@ window.LANG["zh-TW"] = {
         title: "Wi-Fi",
         list: [
           "Wi-Fi 名稱與密碼會透過訂房訊息傳送給您。",
-          "無法連線時，請關閉路由器電源，1 分鐘後再開啟。[입력 필요: 공유기 위치]"
+          { floor: 4, text: "洗手台旁的開關上方有 Wi-Fi QR 碼。", photo: "guide-wifi-4f-place" },
+          { floor: 5, text: "大房間的門旁有 Wi-Fi QR 碼。", photo: "guide-wifi-5f-place" }
         ],
         secret: true
       }
@@ -200,13 +180,7 @@ window.LANG["zh-TW"] = {
 
   contact: {
     title: "聯絡我們",
-    intro: "有任何問題或不便之處，歡迎隨時聯絡我們。",
-    line: "用 LINE 詢問",
-    wechat: "用 WeChat 詢問",
-    whatsapp: "用 WhatsApp 詢問",
-    phone: "撥打電話",
-    hours: "回覆時間：[입력 필요: 예) 09:00 – 22:00]  ·  緊急狀況請隨時來電。",
-    qrTitle: "掃描 QR Code 加好友",
+    intro: "如有任何問題或不便，請透過 **Airbnb 聊天** 傳訊息給我們。",
     taxiTitle: "計程車卡",
     taxiDesc: "請將此畫面出示給計程車司機",
     taxiOpen: "放大給司機看",
